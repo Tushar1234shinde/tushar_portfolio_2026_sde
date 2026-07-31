@@ -53,8 +53,8 @@ const Hero = () => {
           </motion.a>
           
           <motion.a 
-            href="/Tushar_Shinde_resume_1.pdf" 
-            download="Tushar_Shinde_Resume.pdf"
+            href={personalInfo.resume}
+            download="Tushar_Shinde_Software_Developer_Resume.pdf"
             className="secondary-btn"
             whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(6, 182, 212, 0.3)", y: -2 }}
             whileTap={{ scale: 0.95 }}

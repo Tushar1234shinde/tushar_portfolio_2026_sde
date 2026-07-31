@@ -17,7 +17,7 @@ const Contact = () => {
         <h2 className="section-title">Get In <span className="gradient-text">Touch</span></h2>
         <div className="section-divider"></div>
         <p className="section-subtitle">
-          I'm currently looking for new opportunities and collaborations!
+          Open to Java Full Stack, Backend, and Software Development opportunities.
         </p>
       </motion.div>
 

@@ -36,8 +36,12 @@ const Projects = () => {
                <div className="project-header">
                  <FolderGit2 size={42} className="folder-icon" />
                  <div className="project-links">
-                   <motion.a href={project.github} target="_blank" rel="noreferrer" whileHover={{ scale: 1.1, color: "var(--accent-cyan)" }} aria-label="Github Repo"><Github size={22} /></motion.a>
-                   <motion.a href={project.live} target="_blank" rel="noreferrer" whileHover={{ scale: 1.1, color: "var(--accent-cyan)" }} aria-label="Live Demo"><ExternalLink size={22} /></motion.a>
+                   {project.github && (
+                     <motion.a href={project.github} target="_blank" rel="noreferrer" whileHover={{ scale: 1.1, color: "var(--accent-cyan)" }} aria-label="Github Repo"><Github size={22} /></motion.a>
+                   )}
+                   {project.live && (
+                     <motion.a href={project.live} target="_blank" rel="noreferrer" whileHover={{ scale: 1.1, color: "var(--accent-cyan)" }} aria-label="Live Demo"><ExternalLink size={22} /></motion.a>
+                   )}
                  </div>
                </div>
                

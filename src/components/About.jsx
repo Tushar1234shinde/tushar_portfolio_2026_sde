@@ -57,7 +57,7 @@ const About = () => {
             {personalInfo.summary}
           </p>
           <p>
-            With an engineering mindset and a strong grip on <span className="highlight">Java</span>, <span className="highlight">Spring Boot</span>, and <span className="highlight">React</span>, I aim to craft reliable software solutions that address real-world challenges effectively.
+            I enjoy building secure, scalable, and user-focused software that connects backend systems with modern frontend experiences. My work blends Java backend engineering, API design, database optimization, and React-based UI development to deliver practical solutions across the full product lifecycle.
           </p>
         </motion.div>
 

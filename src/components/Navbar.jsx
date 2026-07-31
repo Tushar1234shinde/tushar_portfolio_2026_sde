@@ -29,7 +29,7 @@ const Navbar = () => {
           className="logo-container"
         >
           <Code2 className="logo-icon" />
-          <span className="logo-text gradient-text">JDev.</span>
+          <span className="logo-text gradient-text">Tushar Shinde</span>
         </motion.div>
 
         {/* Desktop Menu */}
@@ -55,13 +55,15 @@ const Navbar = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.7 }}
           >
-            <motion.button 
+            <motion.a
+              href="#contact"
               whileHover={{ scale: 1.05, boxShadow: '0 0 15px rgba(6, 182, 212, 0.4)' }}
               whileTap={{ scale: 0.95 }}
               className="hire-btn"
+              style={{ display: 'inline-block', textDecoration: 'none' }}
             >
               Hire Me
-            </motion.button>
+            </motion.a>
           </motion.li>
         </ul>
 
@@ -97,7 +99,7 @@ const Navbar = () => {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 }}
               >
-                <button className="hire-btn mobile-hire">Hire Me</button>
+                <a href="#contact" className="hire-btn mobile-hire" style={{ display: 'inline-block', textDecoration: 'none' }}>Hire Me</a>
               </motion.li>
             </ul>
           </motion.div>

@@ -14,10 +14,10 @@ const Experience = () => {
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.5 }}
       >
-        <h2 className="section-title">Internship <span className="gradient-text">Experience</span></h2>
+        <h2 className="section-title">Professional <span className="gradient-text">Experience</span></h2>
         <div className="section-divider"></div>
         <p className="section-subtitle">
-          My professional journey and roles.
+          Building software, mentoring developers, and delivering practical project work.
         </p>
       </motion.div>
 
