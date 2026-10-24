@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Briefcase } from 'lucide-react';
 import { experienceData } from '../data';
 import './Timeline.css';
@@ -7,7 +7,7 @@ import './Timeline.css';
 const Experience = () => {
   return (
     <section id="experience" className="section-container">
-      <motion.div 
+      <Motion.div
         className="section-header"
         initial={{ opacity: 0, scale: 0.9 }}
         whileInView={{ opacity: 1, scale: 1 }}
@@ -19,14 +19,14 @@ const Experience = () => {
         <p className="section-subtitle">
           Building software, mentoring developers, and delivering practical project work.
         </p>
-      </motion.div>
+      </Motion.div>
 
       <div className="timeline">
         {experienceData.map((exp, idx) => (
-          <motion.div 
+          <Motion.div
             key={idx}
             className="timeline-item"
-            initial={{ opacity: 0, x: idx % 2 === 0 ? -50 : 50 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -42,7 +42,7 @@ const Experience = () => {
                 ))}
               </ul>
             </div>
-          </motion.div>
+          </Motion.div>
         ))}
       </div>
     </section>

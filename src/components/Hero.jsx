@@ -1,13 +1,13 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { ChevronDown, ArrowRight, Github, Linkedin, Mail, Download } from 'lucide-react';
+import { motion as Motion } from 'framer-motion';
+import { ChevronDown, ArrowUpRight, Github, Linkedin, Mail, Download, ArrowDown } from 'lucide-react';
 import { personalInfo } from '../data';
 import './Hero.css';
 
 const Hero = () => {
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: { 
+    visible: {
       opacity: 1,
       transition: { staggerChildren: 0.2, delayChildren: 0.3 }
     }
@@ -21,69 +21,75 @@ const Hero = () => {
   return (
     <section id="home" className="hero-section">
       <div className="hero-grid"></div>
-      
-      <motion.div 
+      <Motion.div
         className="hero-content"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
-        <motion.div variants={itemVariants} className="hero-badge">
+        <Motion.div variants={itemVariants} className="hero-eyebrow">
           <span className="pulse-dot"></span>
-          {personalInfo.role}
-        </motion.div>
-        
-        <motion.h1 variants={itemVariants} className="hero-title">
-          Hi, I'm <br />
-          <span className="gradient-text">{personalInfo.name}</span>
-        </motion.h1>
-        
-        <motion.p variants={itemVariants} className="hero-subtitle">
-          {personalInfo.summary.split('. ')[0]}.
-        </motion.p>
-        
-        <motion.div variants={itemVariants} className="hero-actions">
-          <motion.a 
-            href="#projects" 
+          Based in {personalInfo.location}
+        </Motion.div>
+
+        <Motion.h1 variants={itemVariants} className="hero-title">
+          Building thoughtful<br />
+          <span>software that works.</span>
+        </Motion.h1>
+
+        <Motion.p variants={itemVariants} className="hero-subtitle">
+          I’m <strong>{personalInfo.name}</strong>, a Java full-stack developer focused on reliable backend systems, clean APIs, and considered React experiences.
+        </Motion.p>
+
+        <Motion.div variants={itemVariants} className="hero-actions">
+          <Motion.a
+            href="#projects"
             className="primary-btn"
-            whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(6, 182, 212, 0.5)", y: -2 }}
+            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.95 }}
           >
-            Explore Work <ArrowRight size={20} />
-          </motion.a>
-          
-          <motion.a 
+            Explore my work <ArrowUpRight size={18} />
+          </Motion.a>
+
+          <Motion.a
             href={personalInfo.resume}
             download="Tushar_Shinde_Software_Developer_Resume.pdf"
             className="secondary-btn"
-            whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(6, 182, 212, 0.3)", y: -2 }}
+            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.95 }}
           >
-            Resume <Download size={20} />
-          </motion.a>
-          
-          <div className="social-links">
-            <motion.a href={personalInfo.github} target="_blank" rel="noreferrer" className="social-icon" whileHover={{ y: -5, color: "var(--accent-cyan)", scale: 1.1 }}><Github size={26} /></motion.a>
-            <motion.a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="social-icon" whileHover={{ y: -5, color: "var(--accent-cyan)", scale: 1.1 }}><Linkedin size={26} /></motion.a>
-            <motion.a href={`mailto:${personalInfo.email}`} className="social-icon" whileHover={{ y: -5, color: "var(--accent-cyan)", scale: 1.1 }}><Mail size={26} /></motion.a>
-          </div>
-        </motion.div>
-      </motion.div>
+            Download résumé <Download size={17} />
+          </Motion.a>
 
-      <motion.div 
-        className="scroll-indicator"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
+          <div className="social-links">
+            <Motion.a href={personalInfo.github} target="_blank" rel="noreferrer" aria-label="GitHub profile" className="social-icon" whileHover={{ y: -3 }}><Github size={18} /></Motion.a>
+            <Motion.a href={personalInfo.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="social-icon" whileHover={{ y: -3 }}><Linkedin size={18} /></Motion.a>
+            <Motion.a href={`mailto:${personalInfo.email}`} aria-label="Send email" className="social-icon" whileHover={{ y: -3 }}><Mail size={18} /></Motion.a>
+          </div>
+        </Motion.div>
+      </Motion.div>
+
+      <Motion.aside
+        className="hero-aside"
+        initial={{ opacity: 0, x: 24 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.45, duration: 0.7 }}
+        aria-label="Developer profile"
       >
-        <motion.a href="#about"
-           animate={{ y: [0, 10, 0] }}
-           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-           style={{ display: 'inline-block', cursor: 'pointer' }}
-        >
-          <ChevronDown size={32} color="var(--text-secondary)" />
-        </motion.a>
-      </motion.div>
+        <div className="hero-aside-top">
+          <span>THE DEVELOPER</span>
+          <span className="aside-index">01 / 04</span>
+        </div>
+        <div className="hero-monogram" aria-hidden="true">TS<span>.</span></div>
+        <p className="hero-aside-role">{personalInfo.role}</p>
+        <div className="hero-aside-rule"></div>
+        <div className="hero-aside-bottom">
+          <span>Java · Spring · React</span>
+          <a href="#about" aria-label="Scroll to about section"><ArrowDown size={17} /></a>
+        </div>
+      </Motion.aside>
+
+      <a className="hero-scroll-link" href="#about"><ChevronDown size={15} /> Scroll to explore</a>
     </section>
   );
 };

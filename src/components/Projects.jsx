@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { ExternalLink, Github, FolderGit2 } from 'lucide-react';
 import { projectsData } from '../data';
 import './Projects.css';
@@ -7,7 +7,7 @@ import './Projects.css';
 const Projects = () => {
   return (
     <section id="projects" className="projects-section section-container">
-      <motion.div 
+      <Motion.div
         className="section-header"
         initial={{ opacity: 0, scale: 0.9 }}
         whileInView={{ opacity: 1, scale: 1 }}
@@ -19,11 +19,11 @@ const Projects = () => {
         <p className="section-subtitle">
           Showcasing full-stack applications and recent works.
         </p>
-      </motion.div>
+      </Motion.div>
 
       <div className="projects-grid">
         {projectsData.map((project, idx) => (
-          <motion.div 
+          <Motion.div
             key={idx}
             className="project-card"
             initial={{ opacity: 0, y: 50 }}
@@ -33,34 +33,41 @@ const Projects = () => {
             whileHover={{ y: -8 }}
           >
              <div className="project-card-inner">
+               <div className={`project-art project-art-${idx + 1}`}>
+                 <div className="project-art-window">
+                   <div className="window-dots"><i></i><i></i><i></i></div>
+                   <span className="project-art-label">{project.title.split(' - ')[0]}</span>
+                   <span className="project-art-code">{"{ }"}</span>
+                 </div>
+               </div>
                <div className="project-header">
-                 <FolderGit2 size={42} className="folder-icon" />
+                 <span className="project-number">0{idx + 1} / 0{projectsData.length}</span>
                  <div className="project-links">
                    {project.github && (
-                     <motion.a href={project.github} target="_blank" rel="noreferrer" whileHover={{ scale: 1.1, color: "var(--accent-cyan)" }} aria-label="Github Repo"><Github size={22} /></motion.a>
+                     <Motion.a href={project.github} target="_blank" rel="noreferrer" whileHover={{ y: -2 }} aria-label={`GitHub repository for ${project.title}`}><Github size={17} /><span>Source</span></Motion.a>
                    )}
                    {project.live && (
-                     <motion.a href={project.live} target="_blank" rel="noreferrer" whileHover={{ scale: 1.1, color: "var(--accent-cyan)" }} aria-label="Live Demo"><ExternalLink size={22} /></motion.a>
+                     <Motion.a href={project.live} target="_blank" rel="noreferrer" whileHover={{ y: -2 }} aria-label={`Live demo of ${project.title}`}><ExternalLink size={16} /><span>Live</span></Motion.a>
                    )}
                  </div>
                </div>
-               
+
                <h3 className="project-title">{project.title}</h3>
                <div className="project-desc">
                  <ul>
                     {project.description.map((point, i) => (
-                      <li key={i} style={{ marginBottom: "4px", fontSize: "0.95rem", color: "var(--text-secondary)" }}>• {point}</li>
+                      <li key={i}>{point}</li>
                     ))}
                  </ul>
                </div>
-               
+
                <ul className="project-tags">
                  {project.techStack.map((tag, i) => (
                    <li key={i}>{tag}</li>
                  ))}
                </ul>
              </div>
-          </motion.div>
+          </Motion.div>
         ))}
       </div>
     </section>
