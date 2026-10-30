@@ -87,7 +87,7 @@ const Contact = () => {
           <Motion.button
             type="submit"
             className="submit-btn"
-            whileHover={{ scale: 1.02, boxShadow: "0 0 20px rgba(139, 92, 246, 0.4)" }}
+            whileHover={{ scale: 1.02, boxShadow: "0 0 24px rgba(125, 211, 252, 0.28)" }}
             whileTap={{ scale: 0.98 }}
           >
             Send Message

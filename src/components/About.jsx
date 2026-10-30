@@ -12,17 +12,17 @@ const About = () => {
       desc: 'Building scalable enterprise systems and REST APIs with Java and Spring Boot.'
     },
     {
-      icon: <Layout size={32} color="var(--accent-purple)" />,
+      icon: <Layout size={32} color="var(--accent-cyan)" />,
       title: 'Frontend Development',
       desc: 'Creating immersive and responsive UIs with modern React.'
     },
     {
-      icon: <Database size={32} color="#10b981" />,
+      icon: <Database size={32} color="var(--accent-cyan)" />,
       title: 'Database Architecture',
       desc: 'Designing optimal schemas for MySQL and working with relational concepts.'
     },
     {
-      icon: <Award size={32} color="#f59e0b" />,
+      icon: <Award size={32} color="var(--accent-cyan)" />,
       title: 'Continuous Learner',
       desc: 'Passionate about problem-solving, DSA, and grasping new tech fast.'
     }

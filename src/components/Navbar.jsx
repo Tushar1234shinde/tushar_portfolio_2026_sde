@@ -6,6 +6,7 @@ import './Navbar.css';
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState('about');
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -13,7 +14,37 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = ['About', 'Skills', 'Experience', 'Education', 'Projects', 'Certifications', 'Contact'];
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll('main section[id], section[id]'));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleEntries = entries.filter((entry) => entry.isIntersecting);
+        if (!visibleEntries.length) return;
+
+        const topEntry = visibleEntries
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        setActiveLink(topEntry.target.id);
+      },
+      {
+        rootMargin: '-35% 0px -45% 0px',
+        threshold: [0.2, 0.4, 0.7]
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const navLinks = [
+    { label: 'About', href: 'about' },
+    { label: 'Skills', href: 'skills' },
+    { label: 'Experience', href: 'experience' },
+    { label: 'Education', href: 'education' },
+    { label: 'Projects', href: 'projects' },
+    { label: 'Certifications', href: 'certifications' },
+    { label: 'Contact', href: 'contact' }
+  ];
 
   return (
     <Motion.nav
@@ -34,21 +65,20 @@ const Navbar = () => {
           <span className="logo-text">Tushar <span>Shinde</span></span>
         </Motion.a>
 
-        {/* Desktop Menu */}
         <ul className="desktop-menu">
           {navLinks.map((link, i) => (
             <Motion.li
-              key={link}
+              key={link.href}
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 * i + 0.3 }}
             >
               <Motion.a
-                href={`#${link.toLowerCase()}`}
-                whileHover={{ y: -2, color: 'var(--text-primary)' }}
-                className="nav-link"
+                href={`#${link.href}`}
+                whileHover={{ y: -2 }}
+                className={`nav-link ${activeLink === link.href ? 'active' : ''}`}
               >
-                {link}
+                {link.label}
               </Motion.a>
             </Motion.li>
           ))}
@@ -59,7 +89,7 @@ const Navbar = () => {
           >
             <Motion.a
               href="#contact"
-              whileHover={{ scale: 1.05, boxShadow: '0 0 15px rgba(6, 182, 212, 0.4)' }}
+              whileHover={{ scale: 1.05, boxShadow: '0 0 18px rgba(125, 211, 252, 0.28)' }}
               whileTap={{ scale: 0.95 }}
               className="hire-btn"
               style={{ display: 'inline-block', textDecoration: 'none' }}
@@ -69,7 +99,6 @@ const Navbar = () => {
           </Motion.li>
         </ul>
 
-        {/* Mobile Toggle */}
         <button
           className="mobile-toggle"
           type="button"
@@ -82,7 +111,6 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
           <Motion.div
@@ -95,13 +123,13 @@ const Navbar = () => {
             <ul>
               {navLinks.map((link, i) => (
                 <Motion.li
-                  key={link}
+                  key={link.href}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1 * i }}
                   onClick={() => setIsOpen(false)}
                 >
-                  <a href={`#${link.toLowerCase()}`}>{link}</a>
+                  <a href={`#${link.href}`} className={activeLink === link.href ? 'active' : ''}>{link.label}</a>
                 </Motion.li>
               ))}
               <Motion.li
